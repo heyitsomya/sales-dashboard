@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SalesFlow Analytics Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         MOBILE MENU BUTTON
+    ========================== -->
+    <button id="menuBtn" class="menu-btn">
+        ☰
+    </button>
+
+
+    <!-- =========================
+         SIDEBAR
+    ========================== -->
+    <aside id="sidebar" class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-logo">
+                S
+            </div>
+
+            <div>
+                <h1>SalesFlow</h1>
+                <span>Analytics</span>
+            </div>
+
+        </div>
+
+
+        <nav class="nav">
+
+            <a href="#overview" class="nav-link active">
+                <span>⌂</span>
+                <span>Overview</span>
+            </a>
+
+            <a href="#analytics" class="nav-link">
+                <span>◇</span>
+                <span>Analytics</span>
+            </a>
+
+            <a href="#leaderboard" class="nav-link">
+                <span>♛</span>
+                <span>Leaderboard</span>
+            </a>
+
+            <a href="#orders" class="nav-link">
+                <span>▤</span>
+                <span>Orders</span>
+            </a>
+
+        </nav>
+
+
+        <!-- Supabase Connection Status -->
+        <div class="connection-card">
+
+            <span
+                id="connectionDot"
+                class="connection-dot">
+            </span>
+
+            <div>
+
+                <strong id="connectionStatus">
+                    Connecting...
+                </strong>
+
+                <small>
+                    Supabase
+                </small>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================== -->
+    <main class="main-content">
+
+
+        <!-- =========================
+             TOP HEADER
+        ========================== -->
+        <header class="topbar">
+
+            <div>
+
+                <p class="eyebrow">
+                    SALES ANALYTICS
+                </p>
+
+                <h2>
+                    Sales Dashboard
+                </h2>
+
+                <p class="subtitle">
+                    Interactive sales, revenue and performance analytics.
+                </p>
+
+            </div>
+
+
+            <div class="topbar-actions">
+
+                <button
+                    id="refreshBtn"
+                    class="btn secondary">
+                    ↻ Refresh
+                </button>
+
+                <button
+                    id="downloadBtn"
+                    class="btn primary">
+                    ↓ Download CSV
+                </button>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =========================
+             FILTER SECTION
+        ========================== -->
+        <section class="filter-card">
+
+            <div class="filter-header">
+
+                <div>
+
+                    <h3>
+                        Dashboard Filters
+                    </h3>
+
+                    <p>
+                        Choose any date range. All cards, charts and tables update automatically.
+                    </p>
+
+                </div>
+
+
+                <button
+                    id="clearFiltersBtn"
+                    class="clear-btn">
+
+                    Clear Filters
+
+                </button>
+
+            </div>
+
+
+            <div class="filters-grid">
+
+
+                <!-- From Date -->
+                <div class="filter-field">
+
+                    <label for="fromDate">
+                        From Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="fromDate">
+
+                </div>
+
+
+                <!-- To Date -->
+                <div class="filter-field">
+
+                    <label for="toDate">
+                        To Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="toDate">
+
+                </div>
+
+
+                <!-- Product -->
+                <div class="filter-field">
+
+                    <label for="productFilter">
+                        Product
+                    </label>
+
+                    <select id="productFilter">
+
+                        <option value="">
+                            All Products
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Destination -->
+                <div class="filter-field">
+
+                    <label for="destinationFilter">
+                        Destination
+                    </label>
+
+                    <select id="destinationFilter">
+
+                        <option value="">
+                            All Destinations
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Sales Representative -->
+                <div class="filter-field">
+
+                    <label for="repFilter">
+                        Sales Representative
+                    </label>
+
+                    <select id="repFilter">
+
+                        <option value="">
+                            All Representatives
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Search -->
+                <div class="filter-field">
+
+                    <label for="searchInput">
+                        Search
+                    </label>
+
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search orders, products, customers...">
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             OVERVIEW
+        ========================== -->
+        <section
+            id="overview"
+            class="dashboard-section">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h2>
+                        Overview
+                    </h2>
+
+                    <p>
+                        Key metrics based on the selected filters.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- KPI CARDS -->
+            <div
+                id="kpiGrid"
+                class="kpi-grid">
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             ANALYTICS
+        ========================== -->
+        <section
+            id="analytics"
+            class="dashboard-section">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h2>
+                        Analytics
+                    </h2>
+
+                    <p>
+                        Interactive revenue and performance charts.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================
+                 CHART GRID
+            ========================== -->
+            <div class="charts-grid">
+
+
+                <!-- DAILY REVENUE -->
+                <article class="card chart-card wide">
+
+                    <div class="card-heading">
+
+                        <div>
+
+                            <h3>
+                                Daily Revenue Trend
+                            </h3>
+
+                            <p>
+                                Interactive smooth line + area chart.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="chart-wrapper">
+
+                        <canvas
+                            id="dailyRevenueChart">
+                        </canvas>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- MONTHLY REVENUE -->
+                <article class="card chart-card">
+
+                    <div class="card-heading">
+
+                        <div>
+
+                            <h3>
+                                Monthly Revenue Trend
+                            </h3>
+
+                            <p>
+                                Monthly revenue with pastel gradient.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="chart-wrapper">
+
+                        <canvas
+                            id="monthlyRevenueChart">
+                        </canvas>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- TOP PRODUCTS -->
+                <article class="card chart-card">
+
+                    <div class="card-heading">
+
+                        <div>
+
+                            <h3>
+                                Top Products
+                            </h3>
+
+                            <p>
+                                Revenue by product.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="chart-wrapper">
+
+                        <canvas
+                            id="productsChart">
+                        </canvas>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- DESTINATIONS -->
+                <article class="card chart-card">
+
+                    <div class="card-heading">
+
+                        <div>
+
+                            <h3>
+                                Top Destinations
+                            </h3>
+
+                            <p>
+                                Revenue distribution by destination.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="chart-wrapper">
+
+                        <canvas
+                            id="destinationsChart">
+                        </canvas>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- SALES REPRESENTATIVES -->
+                <article class="card chart-card wide">
+
+                    <div class="card-heading">
+
+                        <div>
+
+                            <h3>
+                                Sales Representative Performance
+                            </h3>
+
+                            <p>
+                                Revenue generated by representative.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="chart-wrapper">
+
+                        <canvas
+                            id="repChart">
+                        </canvas>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+
+
+            <!-- =========================
+                 RANKING CARDS
+            ========================== -->
+            <div class="ranking-grid">
+
+
+                <!-- TOP DESTINATIONS -->
+                <article class="card list-card">
+
+                    <div class="card-heading">
+
+                        <div>
+
+                            <h3>
+                                Top Destinations
+                            </h3>
+
+                            <p>
+                                Best performing destinations.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        id="topDestinations"
+                        class="ranking-list">
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- TOP PRODUCTS -->
+                <article class="card list-card">
+
+                    <div class="card-heading">
+
+                        <div>
+
+                            <h3>
+                                Top Products
+                            </h3>
+
+                            <p>
+                                Highest revenue products.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        id="topProducts"
+                        class="ranking-list">
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             LEADERBOARD
+        ========================== -->
+        <section
+            id="leaderboard"
+            class="dashboard-section">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h2>
+                        Sales Representative Leaderboard
+                    </h2>
+
+                    <p>
+                        Ranked by revenue for the selected period.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <article class="card">
+
+                <div
+                    id="repLeaderboard"
+                    class="leaderboard-list">
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+
+        <!-- =========================
+             RECENT ORDERS
+        ========================== -->
+        <section
+            id="orders"
+            class="dashboard-section">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h2>
+                        Recent Orders
+                    </h2>
+
+                    <p>
+                        Orders matching your current filters.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <article class="card table-card">
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Order No.
+                                </th>
+
+                                <th>
+                                    Date
+                                </th>
+
+                                <th>
+                                    Customer
+                                </th>
+
+                                <th>
+                                    Product
+                                </th>
+
+                                <th>
+                                    Representative
+                                </th>
+
+                                <th>
+                                    Destination
+                                </th>
+
+                                <th>
+                                    Amount
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody
+                            id="ordersTableBody">
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <div
+                    id="tableEmpty"
+                    class="empty-state hidden">
+
+                    No orders found for the selected filters.
+
+                </div>
+
+            </article>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =========================
+         TOAST MESSAGE
+    ========================== -->
+    <div
+        id="toast"
+        class="toast">
+    </div>
+
+
+
+    <!-- =========================
+         CHART.JS
+    ========================== -->
+   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+
+    <!-- =========================
+         YOUR JAVASCRIPT
+    ========================== -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
